@@ -387,6 +387,21 @@ namespace SCAT.API.ViewModels.MappingProfiles
                 .ForMember(dest => dest.IsfLevel2ShortName, opt => opt.MapFrom(src => IsfLevel2ShortName(src.IsfLevel2)))
                 .ForMember(dest => dest.IsfLevel2LongName, opt => opt.MapFrom(src => IsfLevel2LongName(src.IsfLevel2)));
 
+            CreateMap<InterviewElement, InterviewResponseOut.QuestionsAndAnswer>()
+                .ForMember(dest => dest.InterviewElementId, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => EnumToString(src.QuestionPool.Category)))
+                .ForMember(dest => dest.QuestionText, opt => opt.MapFrom(src => src.QuestionPool.QuestionText))
+                .ForMember(dest => dest.HelpText, opt => opt.MapFrom(src => src.QuestionPool.HelpText))
+                // ✅ ADD ISF MAPPINGS
+                .ForMember(dest => dest.IsfId, opt => opt.MapFrom(src => IsfId(src.Isf)))
+                .ForMember(dest => dest.IsfName, opt => opt.MapFrom(src => IsfName(src.Isf)))
+                .ForMember(dest => dest.IsfLevel1Id, opt => opt.MapFrom(src => IsfLevelId(src.IsfLevel1)))
+                .ForMember(dest => dest.IsfLevel1ShortName, opt => opt.MapFrom(src => IsfLevel1ShortName(src.IsfLevel1)))
+                .ForMember(dest => dest.IsfLevel1LongName, opt => opt.MapFrom(src => IsfLevel1LongName(src.IsfLevel1)))
+                .ForMember(dest => dest.IsfLevel2Id, opt => opt.MapFrom(src => IsfLevelId(src.IsfLevel2)))
+                .ForMember(dest => dest.IsfLevel2ShortName, opt => opt.MapFrom(src => IsfLevel2ShortName(src.IsfLevel2)))
+                .ForMember(dest => dest.IsfLevel2LongName, opt => opt.MapFrom(src => IsfLevel2LongName(src.IsfLevel2)));
+
             CreateMap<InterviewResponse, InterviewResponseOut>()
                 .ForMember(dest => dest.InterviewResponseId, opt => opt.MapFrom(src => src.Id))
                 .ForMember(dest => dest.InterviewId, opt => opt.MapFrom(src => src.InterviewId))
@@ -517,8 +532,17 @@ namespace SCAT.API.ViewModels.MappingProfiles
                         
                         AnswerText = a.Answer.Text,
                         Rating = EnumToString(a.Rating),
-                        ThemeTags = CollectThemeTags(a.Answer.ThemesLink)
-                    }
+                        ThemeTags = CollectThemeTags(a.Answer.ThemesLink),
+                    // ✅ ADD ISF MAPPINGS
+                    IsfId = IsfId(q.Isf),
+                    IsfName = IsfName(q.Isf),
+                    IsfLevel1Id = IsfLevelId(q.IsfLevel1),
+                    IsfLevel1ShortName = IsfLevel1ShortName(q.IsfLevel1),
+                    IsfLevel1LongName = IsfLevel1LongName(q.IsfLevel1),
+                    IsfLevel2Id = IsfLevelId(q.IsfLevel2),
+                    IsfLevel2ShortName = IsfLevel2ShortName(q.IsfLevel2),
+                    IsfLevel2LongName = IsfLevel2LongName(q.IsfLevel2)
+                }
                 );
             return result.ToList();
         }
@@ -538,7 +562,16 @@ namespace SCAT.API.ViewModels.MappingProfiles
 
                     AnswerText = string.Empty,
                     Rating = string.Empty,
-                    ThemeTags = new List<string>()
+                    ThemeTags = new List<string>(),
+                    // ✅ ADD ISF MAPPINGS                    
+                    IsfId = IsfId(q.Isf),
+                    IsfName = IsfName(q.Isf),
+                    IsfLevel1Id = IsfLevelId(q.IsfLevel1),
+                    IsfLevel1ShortName = IsfLevel1ShortName(q.IsfLevel1),
+                    IsfLevel1LongName = IsfLevel1LongName(q.IsfLevel1),
+                    IsfLevel2Id = IsfLevelId(q.IsfLevel2),
+                    IsfLevel2ShortName = IsfLevel2ShortName(q.IsfLevel2),
+                    IsfLevel2LongName = IsfLevel2LongName(q.IsfLevel2)
                 };
                 result.Add(qa);
             }

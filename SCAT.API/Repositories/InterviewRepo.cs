@@ -331,6 +331,12 @@ namespace SCAT.API.Repositories
                 .Include(iv => iv.InterviewElement)
                     .ThenInclude(element => element.QuestionPool)
                         .ThenInclude(qp => qp.MultiChoiceAnswers)
+                .Include(iv => iv.InterviewElement)
+                    .ThenInclude(ie => ie.Isf)
+                .Include(iv => iv.InterviewElement)
+                    .ThenInclude(ie => ie.IsfLevel1)
+                .Include(iv => iv.InterviewElement)
+                    .ThenInclude(ie => ie.IsfLevel2)
                 .Where(iv => iv.Id == interviewId && iv.OwnerAssessment.Locked == false
                     && (
                         isUtilityAdmin == true && user.OwnerUtility.Id == iv.OwnerAssessment.Utility
@@ -403,6 +409,13 @@ namespace SCAT.API.Repositories
                     .ThenInclude(ie => ie.QuestionPool)
                         .ThenInclude(qp => qp.MultiChoiceAnswers)
                 .Include(iv => iv.OwnerAssessment)
+                .Include(iv => iv.InterviewElement)
+                        .ThenInclude(ie => ie.Isf)
+                .Include(iv => iv.InterviewElement)
+                        .ThenInclude(ie => ie.IsfLevel1)
+                .Include(iv => iv.InterviewElement)
+                        .ThenInclude(ie => ie.IsfLevel2)
+                .Include(iv => iv.InterviewElement)
                 .Where(iv => iv.Id == questionsAndAnswers.InterviewId)
                 .FirstOrDefaultAsync();
             questionsAndAnswers.Interview = interview;

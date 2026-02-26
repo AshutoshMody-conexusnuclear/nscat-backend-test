@@ -53,6 +53,15 @@ namespace SCAT.API.ViewModels.Interview
             public string AnswerText { get; set; }
             public string Rating { get; set; }
             public List<string> ThemeTags { get; set; }
+
+            public int? IsfId { get; set; }
+            public string IsfName { get; set; }
+            public int? IsfLevel1Id { get; set; }
+            public string IsfLevel1ShortName { get; set; }
+            public string IsfLevel1LongName { get; set; }
+            public int? IsfLevel2Id { get; set; }
+            public string IsfLevel2ShortName { get; set; }
+            public string IsfLevel2LongName { get; set; }
         }
     }
 

@@ -122,7 +122,8 @@ namespace SCAT.API.Services.SurveyHardCopy
                 table.Rows[rowIx].Cells[0].Paragraphs[0]
                     .Append(HCC.OMRBOX)
                     .FontSize(HCC.OmrFontSize)
-                    .Color(HCC.OMRBOX_COLOR)
+                    //.Color(HCC.OMRBOX_COLOR)
+                    .Color(ToXceedColor(HCC.OMRBOX_COLOR))
                     .Alignment = Alignment.center;
                 table.Rows[rowIx].Cells[1].Paragraphs[0]
                     .Append(choices[choiceIx].ChoiceText)
@@ -187,7 +188,7 @@ namespace SCAT.API.Services.SurveyHardCopy
                     .FontSize(HCC.ChoiceFontSize);
                 table.Rows[OmrRow].Cells[cellIx].Paragraphs[0]
                     .Append(HCC.OMRBOX)
-                    .Color(HCC.OMRBOX_COLOR)
+                    .Color(ToXceedColor(HCC.OMRBOX_COLOR))
                     .FontSize(HCC.OmrFontSize)
                     .Alignment = Alignment.center;
                 table.Rows[OmrRow].Height = HCC.MultiChoiceHeightPt;
@@ -278,5 +279,9 @@ namespace SCAT.API.Services.SurveyHardCopy
             using RasterCodecs codecs = new();
             codecs.Save(image, stream, RasterImageFormat.Png, 0);
         }
+
+        private static Xceed.Drawing.Color ToXceedColor(System.Drawing.Color color) =>
+            Xceed.Drawing.Color.Parse(color.A, color.R, color.G, color.B);
+
     }
 }

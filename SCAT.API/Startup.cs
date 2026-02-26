@@ -47,7 +47,7 @@ namespace SCAT.API
 
             services.AddScoped<IActivityRepo, ActivityRepo>();
             services.AddScoped<IInterviewRepo, InterviewRepo>();
-            services.AddScoped<IIsfRepo, IsfRepo>(); 
+            services.AddScoped<IIsfRepo, IsfRepo>();
             services.AddScoped<IIsfReverseLookup, IsfReverseLookup>();
             services.AddScoped<ILessonLearnedRepo, LessonLearnedRepo>();
             services.AddScoped<IObservationRepo, ObservationRepo>();
@@ -84,28 +84,32 @@ namespace SCAT.API
 
             int dbTimeoutValue = 120;
             string dbTimeoutText = Configuration["ScatDbTimeoutSeconds"];
-            if (string.IsNullOrEmpty(dbTimeoutText) 
+            if (string.IsNullOrEmpty(dbTimeoutText)
                 || !int.TryParse(dbTimeoutText, out dbTimeoutValue))
             {
-                ScatException.Throw("Non-integer or missing ScatDbTimeoutSeconds in appsettings file", 
+                ScatException.Throw("Non-integer or missing ScatDbTimeoutSeconds in appsettings file",
                     ScatException.ErrorCode.MissingParameters);
             }
 
             services.AddDbContext<ScatDbContext>(opt =>
-                opt.UseSqlServer(
-                    Configuration.GetConnectionString("ScatDbConnection"),
-                    sqlServerOptions => sqlServerOptions.CommandTimeout(dbTimeoutValue)
-                )
+            opt.UseSqlServer(
+            Configuration.GetConnectionString("ScatDbConnection"),
+                sqlServerOptions =>
+                {
+                    sqlServerOptions.CommandTimeout(dbTimeoutValue);
+                    sqlServerOptions.EnableRetryOnFailure(
+                    maxRetryCount: 5,
+                    maxRetryDelay: TimeSpan.FromSeconds(30),
+                    errorNumbersToAdd: null);
+                })
                 //.EnableSensitiveDataLogging()
-                .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
-                //.LogTo(Console.WriteLine)
-            );
+                .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 
             ConfigureIdentity(services);
 
             if (isDevelopment)
             {
-               ConfigureSwagger(services);
+                ConfigureSwagger(services);
             }
         }
 
@@ -178,7 +182,7 @@ namespace SCAT.API
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, 
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env,
             UserManager<UserAccount> userManager, ScatDbContext dbContext)
         {
             if (env.IsDevelopment())

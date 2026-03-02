@@ -282,3 +282,7 @@ history/
 *.dll
 *.exe
 **/temp.log
+**/bin/
+**/obj/
+**/Debug/
+**/Release/

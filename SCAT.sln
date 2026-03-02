@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31205.134
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SCAT.Domain", "SCAT.Domain\SCAT.Domain.csproj", "{57B617DD-6B59-45DC-B0CC-E268A3F87903}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SCAT.Data", "SCAT.Data\SCAT.Data.csproj", "{5EF4A36E-A634-4134-A5E9-1CA9FEF4B4F0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SCAT.API", "SCAT.API\SCAT.API.csproj", "{05E66290-FB0F-42EC-A1CB-07A06B068960}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{E3C2BEFF-C0A5-4392-A392-E51EEDF8B28A}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCAT.SurveyPdfReader", "SCAT.HardcopyReader\SCAT.SurveyPdfReader.csproj", "{7BAD0600-61C2-47B4-8642-CD025A87B815}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{57B617DD-6B59-45DC-B0CC-E268A3F87903}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57B617DD-6B59-45DC-B0CC-E268A3F87903}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57B617DD-6B59-45DC-B0CC-E268A3F87903}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57B617DD-6B59-45DC-B0CC-E268A3F87903}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5EF4A36E-A634-4134-A5E9-1CA9FEF4B4F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EF4A36E-A634-4134-A5E9-1CA9FEF4B4F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EF4A36E-A634-4134-A5E9-1CA9FEF4B4F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EF4A36E-A634-4134-A5E9-1CA9FEF4B4F0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{05E66290-FB0F-42EC-A1CB-07A06B068960}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05E66290-FB0F-42EC-A1CB-07A06B068960}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05E66290-FB0F-42EC-A1CB-07A06B068960}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05E66290-FB0F-42EC-A1CB-07A06B068960}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7BAD0600-61C2-47B4-8642-CD025A87B815}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7BAD0600-61C2-47B4-8642-CD025A87B815}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7BAD0600-61C2-47B4-8642-CD025A87B815}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7BAD0600-61C2-47B4-8642-CD025A87B815}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AA6C8D8F-6B92-436E-ACD9-715FB15136CC}
+	EndGlobalSection
+EndGlobal
